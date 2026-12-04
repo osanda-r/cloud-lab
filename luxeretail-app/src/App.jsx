@@ -341,9 +341,9 @@ export default function App() {
   const budgetPct = Math.min(100, (budgetSpent / 2500) * 100);
 
   return (
-    <div className="min-h-screen bg-[#090b10] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <div className="app-shell min-h-screen bg-[#090b10] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 bg-[#111621]/85 backdrop-blur-md border-b border-slate-800/80">
+      <header className="app-header sticky top-0 z-40 bg-[#111621]/85 backdrop-blur-md border-b border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20">
@@ -359,7 +359,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 shrink-0">
+          <nav className="app-tabs flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab("storefront")}
@@ -410,7 +410,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#111621]/95 backdrop-blur-md rounded-xl px-4 py-3 shadow-2xl border border-sky-500/40">
+        <div className="toast-notification fixed bottom-5 right-5 z-50 max-w-sm bg-[#111621]/95 backdrop-blur-md rounded-xl px-4 py-3 shadow-2xl border border-sky-500/40">
           <div className="flex items-center gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             <p className="text-sm text-slate-100 font-medium">{toastMsg}</p>
@@ -422,14 +422,14 @@ export default function App() {
       {activeTab === "storefront" && (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
           {/* Hero Banner */}
-          <section className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
+          <section className="hero-banner relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
             <img
               src={HERO_IMAGE}
               alt="LuxeRetail Flagship Electronics Collection"
-              className="w-full h-64 sm:h-80 lg:h-96 object-cover opacity-75"
+              className="hero-image w-full h-64 sm:h-80 lg:h-96 object-cover opacity-75"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent flex items-center">
-              <div className="p-6 sm:p-10 max-w-xl space-y-4">
+            <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent flex items-center">
+              <div className="hero-content p-6 sm:p-10 max-w-xl space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-medium">
                   <Globe className="w-3.5 h-3.5" />
                   <span>Azure Front Door CDN · Edge Latency 142 ms</span>
@@ -529,7 +529,7 @@ export default function App() {
                   return (
                     <article
                       key={p.id}
-                      className={`bg-[#111621]/85 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/40 transition ${
+                      className={`product-card bg-[#111621]/85 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/40 transition ${
                         isHeroCard ? "md:col-span-2 lg:col-span-2" : ""
                       }`}
                     >
@@ -538,7 +538,7 @@ export default function App() {
                           <img
                             src={p.image}
                             alt={p.name}
-                            className={`w-full ${
+                            className={`product-image w-full ${
                               isHeroCard ? "h-64 sm:h-72" : "h-52"
                             } object-cover group-hover:scale-[1.03] transition duration-300`}
                           />
@@ -606,7 +606,7 @@ export default function App() {
       {/* VIEW 2: CLOUD & FINOPS MONITOR */}
       {activeTab === "monitor" && (
         <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-          <section className="bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <section className="monitor-intro bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <Server className="w-5 h-5 text-sky-400" />
@@ -641,7 +641,7 @@ export default function App() {
 
           {/* 4 KPI Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
+            <div className="kpi-card bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider">
                 Active PaaS Replicas
               </div>
@@ -658,7 +658,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
+            <div className="kpi-card bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider">
                 Service Bus Queue
               </div>
@@ -675,7 +675,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
+            <div className="kpi-card bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider">
                 P95 API Latency
               </div>
@@ -690,7 +690,7 @@ export default function App() {
               <div className="text-xs text-slate-500">{monitorCfg.jvm}</div>
             </div>
 
-            <div className="bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
+            <div className="kpi-card bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-1">
               <div className="text-xs font-medium text-slate-400 uppercase tracking-wider">
                 FinOps Budget Burn
               </div>
@@ -713,7 +713,7 @@ export default function App() {
 
           {/* Chart + Order Queue Log */}
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <div className="monitor-panel lg:col-span-2 bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-white">
                   Real-Time Throughput (req/s) &amp; Active Replicas
@@ -771,7 +771,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 flex flex-col">
+            <div className="monitor-panel bg-[#111621]/85 border border-slate-800 rounded-2xl p-5 flex flex-col">
               <h3 className="text-sm font-semibold text-white mb-3 flex items-center justify-between">
                 <span>Service Bus Order Queue Log</span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-sky-400">
@@ -788,7 +788,7 @@ export default function App() {
                   orders.map((o) => (
                     <div
                       key={o.id}
-                      className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1"
+                      className="order-entry p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-semibold text-sky-400">
@@ -817,7 +817,7 @@ export default function App() {
       {/* Product Specs Modal */}
       {modalProduct && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#111621] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-700">
+          <div className="modal-panel bg-[#111621] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-700">
             <div className="relative">
               <img
                 src={modalProduct.image}
@@ -887,7 +887,7 @@ export default function App() {
             onClick={() => setIsCartOpen(false)}
             className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"
           />
-          <aside className="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#111621] border-l border-slate-800 flex flex-col shadow-2xl">
+          <aside className="cart-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#111621] border-l border-slate-800 flex flex-col shadow-2xl">
             <div className="p-5 border-b border-slate-800 flex items-center justify-between">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-sky-400" />
